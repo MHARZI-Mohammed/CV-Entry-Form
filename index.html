@@ -1,157 +1,65 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <title>Resume Entry Form</title>
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta charset="utf-8">
+  <title>Resume Generator</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Resume / CV Entry Form</h1>
+  <h1>Resume / CV Generator</h1>
 
-  <form action="#" method="post" autocomplete="on">
-    <!-- Personal information -->
+  <form id="resumeForm">
+
     <fieldset>
-      <legend>1. Personal information</legend>
-
-      <label for="firstName">First name:</label><br />
-      <input type="text" id="firstName" name="firstName" required placeholder="First name" /><br /><br />
-
-      <label for="lastName">Last name:</label><br />
-      <input type="text" id="lastName" name="lastName" required placeholder="Last name" /><br /><br />
-
-      <label for="age">Age:</label><br />
-      <input type="number" id="age" name="age" min="0" max="150" placeholder="Age" /><br /><br />
-
-      <label for="address">Address:</label><br />
-      <textarea id="address" name="address" rows="3" cols="50" placeholder="Street, City, Country"></textarea>
+      <legend>Choose CV Style</legend>
+      <label><input type="radio" name="cvStyle" value="classic" checked> Classic</label>
+      <label><input type="radio" name="cvStyle" value="modern"> Modern</label>
+      <label><input type="radio" name="cvStyle" value="basic"> Basic</label>
     </fieldset>
 
-    <br />
-
-    <!-- Resume title -->
     <fieldset>
-      <legend>2. Resume title</legend>
-      <label for="resumeTitle">Resume / Title (e.g., "Senior Front-End Developer")</label><br />
-      <input type="text" id="resumeTitle" name="resumeTitle" placeholder="Resume title" style="width:98%;" />
+      <legend>1. Personal Information</legend>
+      <label>First Name: <input type="text" id="firstName"></label>
+      <label>Last Name: <input type="text" id="lastName"></label>
+      <label>Age: <input type="number" id="age"></label>
+      <label>Address: <textarea id="address"></textarea></label>
     </fieldset>
 
-    <br />
-
-    <!-- Career objective -->
     <fieldset>
-      <legend>3. Career objective</legend>
-      <label for="objective">Describe your career objective</label><br />
-      <textarea id="objective" name="objective" rows="6" cols="80" placeholder="Short description of your objective, goals, and what you bring to an employer..." required></textarea>
+      <legend>2. Resume Title</legend>
+      <input type="text" id="resumeTitle">
     </fieldset>
 
-    <br />
+    <fieldset>
+      <legend>3. Career Objective</legend>
+      <textarea id="objective"></textarea>
+    </fieldset>
 
-    <!-- Education / Diplomas -->
     <fieldset>
       <legend>4. Education & Diplomas</legend>
-      <p>You may fill multiple entries. Fields use array names so a server can receive several records.</p>
-
-      <!-- Education entry 1 -->
-      <fieldset>
-        <legend>Education 1</legend>
-        <label for="edu_degree_1">Diploma / Degree:</label><br />
-        <input type="text" id="edu_degree_1" name="education_degree[]" placeholder="e.g., B.Sc. Computer Science" /><br /><br />
-
-        <label for="edu_institution_1">Institution:</label><br />
-        <input type="text" id="edu_institution_1" name="education_institution[]" placeholder="Institution name" /><br /><br />
-
-        <label for="edu_year_1">Year (graduation):</label><br />
-        <input type="text" id="edu_year_1" name="education_year[]" placeholder="e.g., 2024" /><br /><br />
-
-        <label for="edu_desc_1">Notes / Description:</label><br />
-        <textarea id="edu_desc_1" name="education_description[]" rows="3" cols="70" placeholder="Optional: relevant courses, honors, thesis..."></textarea>
-      </fieldset>
-
-      <br />
-
-      <!-- Education entry 2 -->
-      <fieldset>
-        <legend>Education 2</legend>
-        <label for="edu_degree_2">Diploma / Degree:</label><br />
-        <input type="text" id="edu_degree_2" name="education_degree[]" placeholder="e.g., High School Diploma" /><br /><br />
-
-        <label for="edu_institution_2">Institution:</label><br />
-        <input type="text" id="edu_institution_2" name="education_institution[]" placeholder="Institution name" /><br /><br />
-
-        <label for="edu_year_2">Year (graduation):</label><br />
-        <input type="text" id="edu_year_2" name="education_year[]" placeholder="e.g., 2018" /><br /><br />
-
-        <label for="edu_desc_2">Notes / Description:</label><br />
-        <textarea id="edu_desc_2" name="education_description[]" rows="3" cols="70" placeholder="Optional: relevant courses, honors..."></textarea>
-      </fieldset>
-
-      <br />
-
-      <!-- Education entry 3 -->
-      <fieldset>
-        <legend>Education 3 (optional)</legend>
-        <label for="edu_degree_3">Diploma / Degree:</label><br />
-        <input type="text" id="edu_degree_3" name="education_degree[]" placeholder="e.g., Diploma / Certificate" /><br /><br />
-
-        <label for="edu_institution_3">Institution:</label><br />
-        <input type="text" id="edu_institution_3" name="education_institution[]" placeholder="Institution name" /><br /><br />
-
-        <label for="edu_year_3">Year (graduation):</label><br />
-        <input type="text" id="edu_year_3" name="education_year[]" placeholder="e.g., 2015" /><br /><br />
-
-        <label for="edu_desc_3">Notes / Description:</label><br />
-        <textarea id="edu_desc_3" name="education_description[]" rows="3" cols="70" placeholder="Optional details"></textarea>
-      </fieldset>
+      <input type="text" id="eduDegree" placeholder="Degree">
+      <input type="text" id="eduInstitution" placeholder="Institution">
+      <input type="text" id="eduYear" placeholder="Year">
     </fieldset>
 
-    <br />
-
-    <!-- Technical Skills -->
     <fieldset>
       <legend>5. Technical Skills</legend>
-
-      <p>Select skills you have and optionally expand below.</p>
-
-      <label><input type="checkbox" name="tech_skills[]" value="HTML" /> HTML</label><br />
-      <label><input type="checkbox" name="tech_skills[]" value="CSS" /> CSS</label><br />
-      <label><input type="checkbox" name="tech_skills[]" value="JavaScript" /> JavaScript</label><br />
-      <label><input type="checkbox" name="tech_skills[]" value="React" /> React</label><br />
-      <label><input type="checkbox" name="tech_skills[]" value="Node.js" /> Node.js</label><br />
-      <label><input type="checkbox" name="tech_skills[]" value="PHP" /> PHP</label><br />
-      <label><input type="checkbox" name="tech_skills[]" value="Python" /> Python</label><br />
-      <label><input type="checkbox" name="tech_skills[]" value="SQL" /> SQL</label><br />
-      <label><input type="checkbox" name="tech_skills[]" value="Git" /> Git</label><br />
-      <label for="tech_other">Other (specify):</label><br />
-      <input type="text" id="tech_other" name="tech_skills_other" placeholder="e.g., Docker, AWS, TensorFlow" style="width:98%;" /><br /><br />
-
-      <label for="tech_details">Describe your technical skills in more detail (tools, level, years):</label><br />
-      <textarea id="tech_details" name="tech_details" rows="5" cols="80" placeholder="E.g., '3 years experience with React; familiar with Redux and unit testing'"></textarea>
+      <input type="text" id="techSkills" placeholder="HTML, CSS, JS...">
     </fieldset>
 
-    <br />
-
-    <!-- Generic Skills -->
     <fieldset>
-      <legend>6. Other skills</legend>
-      <p>Soft skills, languages, certifications, or personal strengths.</p>
-
-      <label><input type="checkbox" name="soft_skills[]" value="Communication" /> Communication</label><br />
-      <label><input type="checkbox" name="soft_skills[]" value="Teamwork" /> Teamwork</label><br />
-      <label><input type="checkbox" name="soft_skills[]" value="Problem Solving" /> Problem Solving</label><br />
-      <label><input type="checkbox" name="soft_skills[]" value="Leadership" /> Leadership</label><br />
-      <label><input type="checkbox" name="soft_skills[]" value="Time Management" /> Time Management</label><br />
-      <label for="languages">Languages (spoken/written):</label><br />
-      <input type="text" id="languages" name="languages" placeholder="e.g., Arabic (native), French (fluent), English (advanced)" style="width:98%;" /><br /><br />
-
-      <label for="other_skills">Other skills / notes:</label><br />
-      <textarea id="other_skills" name="other_skills" rows="5" cols="80" placeholder="Any other relevant skills, hobbies, or certifications"></textarea>
+      <legend>6. Other Skills</legend>
+      <input type="text" id="otherSkills" placeholder="Languages, Soft Skills...">
     </fieldset>
 
-    <br />
-
-    <button type="submit">Submit Resume</button>
-    <button type="reset">Reset Form</button>
+    <button type="button" id="generateBtn">Generate CV</button>
   </form>
 
+  <div id="cvPreview" class="cv-preview"></div>
+  <button id="downloadBtn" style="display:none;">Download PDF</button>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="main.js"></script>
 </body>
 </html>
